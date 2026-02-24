@@ -147,15 +147,29 @@ targets:
           - "@executable_path/../Frameworks"
           - "@executable_path/../../../../Frameworks"
 
+  SyntaxHighlightPreviewTests:
+    type: bundle.unit-test
+    platform: macOS
+
+    sources:
+      - SyntaxHighlightPreviewTests
+      - path: SyntaxHighlightPreview
+        excludes:
+          - Info.plist
+          - Resources/**
+
 schemes:
   SyntaxHighlightQuickLook:
     build:
       targets:
         SyntaxHighlightQuickLook: all
+        SyntaxHighlightPreviewTests: [test]
     run:
       config: Debug
     test:
       config: Debug
+      targets:
+        - SyntaxHighlightPreviewTests
     profile:
       config: Release
     analyze:

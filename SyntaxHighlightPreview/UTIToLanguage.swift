@@ -80,6 +80,9 @@ enum UTIToLanguage {
         "makefile": "makefile",
     ]
 
+    // Ordered from most specific to most general. Types that conform to
+    // broader types (e.g. pythonScript conforms to shellScript) must appear
+    // first so conforms(to:) matches the specific type before the general one.
     private static let utiMap: [(UTType, String)] = [
         (.swiftSource, "swift"),
         (.cSource, "c"), (.cHeader, "c"),
@@ -90,10 +93,10 @@ enum UTIToLanguage {
         (.xml, "xml"),
         (.propertyList, "xml"),
         (.yaml, "yaml"),
-        (.shellScript, "bash"),
         (.pythonScript, "python"),
         (.perlScript, "perl"),
         (.rubyScript, "ruby"),
         (.phpScript, "php"),
+        (.shellScript, "bash"),
     ]
 }
