@@ -1,0 +1,10 @@
+# Xcode
+*.xcodeproj
+**/xcuserdata/
+DerivedData/
+
+# Environment
+.env
+
+# OS
+.DS_Store
