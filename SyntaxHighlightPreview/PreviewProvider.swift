@@ -64,15 +64,28 @@ class PreviewProvider: NSViewController, QLPreviewingController {
                 log.error("Failed to load highlight.min.js from bundle")
             }
 
-            if let cssURL = bundle.url(forResource: "atom-one-dark.min", withExtension: "css"),
-               let cssData = try? Data(contentsOf: cssURL) {
-                reply.attachments["theme.css"] = QLPreviewReplyAttachment(
-                    data: cssData,
-                    contentType: UTType(mimeType: "text/css") ?? .data
+            let cssContentType = UTType(mimeType: "text/css") ?? .data
+
+            if let darkCSSURL = bundle.url(forResource: "atom-one-dark.min", withExtension: "css"),
+               let darkCSSData = try? Data(contentsOf: darkCSSURL) {
+                reply.attachments["theme-dark.css"] = QLPreviewReplyAttachment(
+                    data: darkCSSData,
+                    contentType: cssContentType
                 )
-                log.info("Attached atom-one-dark.min.css (\(cssData.count) bytes)")
+                log.info("Attached atom-one-dark.min.css (\(darkCSSData.count) bytes)")
             } else {
                 log.error("Failed to load atom-one-dark.min.css from bundle")
+            }
+
+            if let lightCSSURL = bundle.url(forResource: "atom-one-light.min", withExtension: "css"),
+               let lightCSSData = try? Data(contentsOf: lightCSSURL) {
+                reply.attachments["theme-light.css"] = QLPreviewReplyAttachment(
+                    data: lightCSSData,
+                    contentType: cssContentType
+                )
+                log.info("Attached atom-one-light.min.css (\(lightCSSData.count) bytes)")
+            } else {
+                log.error("Failed to load atom-one-light.min.css from bundle")
             }
 
             guard let htmlData = html.data(using: .utf8) else {
