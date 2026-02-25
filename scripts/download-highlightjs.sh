@@ -17,8 +17,12 @@ curl -fsSL "${CDNJS_BASE}/highlight.min.js" -o "$DEST_DIR/highlight.min.js"
 echo "  Fetching atom-one-dark.min.css..."
 curl -fsSL "${CDNJS_BASE}/styles/atom-one-dark.min.css" -o "$DEST_DIR/atom-one-dark.min.css"
 
+# Download atom-one-light theme
+echo "  Fetching atom-one-light.min.css..."
+curl -fsSL "${CDNJS_BASE}/styles/atom-one-light.min.css" -o "$DEST_DIR/atom-one-light.min.css"
+
 # Validate downloads are actual JS/CSS, not HTML error pages
-for file in "$DEST_DIR/highlight.min.js" "$DEST_DIR/atom-one-dark.min.css"; do
+for file in "$DEST_DIR/highlight.min.js" "$DEST_DIR/atom-one-dark.min.css" "$DEST_DIR/atom-one-light.min.css"; do
     if [ ! -s "$file" ]; then
         echo "Error: $file is empty" >&2
         exit 1
@@ -30,5 +34,6 @@ for file in "$DEST_DIR/highlight.min.js" "$DEST_DIR/atom-one-dark.min.css"; do
 done
 
 JS_SIZE=$(wc -c < "$DEST_DIR/highlight.min.js" | tr -d ' ')
-CSS_SIZE=$(wc -c < "$DEST_DIR/atom-one-dark.min.css" | tr -d ' ')
-echo "Done. highlight.min.js: ${JS_SIZE} bytes, atom-one-dark.min.css: ${CSS_SIZE} bytes"
+DARK_CSS_SIZE=$(wc -c < "$DEST_DIR/atom-one-dark.min.css" | tr -d ' ')
+LIGHT_CSS_SIZE=$(wc -c < "$DEST_DIR/atom-one-light.min.css" | tr -d ' ')
+echo "Done. highlight.min.js: ${JS_SIZE} bytes, atom-one-dark.min.css: ${DARK_CSS_SIZE} bytes, atom-one-light.min.css: ${LIGHT_CSS_SIZE} bytes"

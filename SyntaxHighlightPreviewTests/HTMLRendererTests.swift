@@ -18,7 +18,38 @@ final class HTMLRendererTests: XCTestCase {
         let html = HTMLRenderer.render(source: "x", fileName: "f.txt", language: nil)
 
         XCTAssertTrue(html.contains(#"src="cid:hljs.js""#))
-        XCTAssertTrue(html.contains(#"href="cid:theme.css""#))
+    }
+
+    func testRenderReferencesBothThemeStylesheets() {
+        let html = HTMLRenderer.render(source: "x", fileName: "f.txt", language: nil)
+
+        XCTAssertTrue(html.contains(#"href="cid:theme-dark.css""#))
+        XCTAssertTrue(html.contains(#"href="cid:theme-light.css""#))
+        XCTAssertFalse(html.contains(#"href="cid:theme.css""#),
+                       "Should use theme-dark.css/theme-light.css, not theme.css")
+    }
+
+    func testRenderUsesMediaQueriesForThemeStylesheets() {
+        let html = HTMLRenderer.render(source: "x", fileName: "f.txt", language: nil)
+
+        XCTAssertTrue(html.contains(#"media="(prefers-color-scheme: dark)""#))
+        XCTAssertTrue(html.contains(#"media="(prefers-color-scheme: light)""#))
+    }
+
+    func testRenderIncludesColorSchemeMediaQueriesInInlineCSS() {
+        let html = HTMLRenderer.render(source: "x", fileName: "f.txt", language: nil)
+
+        XCTAssertTrue(html.contains("prefers-color-scheme: dark"))
+        XCTAssertTrue(html.contains("prefers-color-scheme: light"))
+    }
+
+    func testRenderDoesNotHardcodeDarkColors() {
+        let html = HTMLRenderer.render(source: "x", fileName: "f.txt", language: nil)
+
+        // The old hardcoded dark background should not appear outside a media query
+        // Instead, colors should be inside @media blocks
+        XCTAssertFalse(html.contains("body {\n            background: #282c34;"),
+                       "Dark colors should be inside a media query, not hardcoded")
     }
 
     func testRenderInvokesHighlightAll() {

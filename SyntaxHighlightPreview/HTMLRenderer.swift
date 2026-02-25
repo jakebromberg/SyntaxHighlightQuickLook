@@ -17,22 +17,18 @@ enum HTMLRenderer {
         <html>
         <head>
         <meta charset="utf-8">
-        <link rel="stylesheet" href="cid:theme.css">
+        <link rel="stylesheet" href="cid:theme-dark.css" media="(prefers-color-scheme: dark)">
+        <link rel="stylesheet" href="cid:theme-light.css" media="(prefers-color-scheme: light)">
         <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            background: #282c34;
-            color: #abb2bf;
             font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
             font-size: 12px;
             line-height: 1.5;
         }
         .header {
-            background: #21252b;
             padding: 8px 16px;
             font-size: 11px;
-            color: #636d83;
-            border-bottom: 1px solid #181a1f;
             position: sticky;
             top: 0;
             z-index: 1;
@@ -58,11 +54,20 @@ enum HTMLRenderer {
             left: 0;
             width: 44px;
             text-align: right;
-            color: #495162;
             -webkit-user-select: none;
             user-select: none;
         }
         .hljs { background: transparent; }
+        @media (prefers-color-scheme: dark) {
+            body { background: #282c34; color: #abb2bf; }
+            .header { background: #21252b; color: #636d83; border-bottom: 1px solid #181a1f; }
+            code .line::before { color: #495162; }
+        }
+        @media (prefers-color-scheme: light) {
+            body { background: #fafafa; color: #383a42; }
+            .header { background: #eaeaeb; color: #696c77; border-bottom: 1px solid #d0d0d0; }
+            code .line::before { color: #9d9d9f; }
+        }
         </style>
         </head>
         <body>
