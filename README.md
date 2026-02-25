@@ -1,6 +1,6 @@
 # SyntaxHighlightQuickLook
 
-A macOS QuickLook Preview Extension that renders source code with syntax highlighting. Press spacebar on any source file in Finder to see it with highlight.js styling, line numbers, and a dark theme.
+A macOS QuickLook Preview Extension that renders source code with syntax highlighting. Press spacebar on any source file in Finder to see it with highlight.js styling, line numbers, and automatic light/dark theme switching that follows your macOS appearance.
 
 ## Prerequisites
 
