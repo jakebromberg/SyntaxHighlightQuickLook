@@ -2,14 +2,32 @@
 
 A macOS QuickLook Preview Extension that renders source code with syntax highlighting. Press spacebar on any source file in Finder to see it with highlight.js styling, line numbers, and automatic light/dark theme switching that follows your macOS appearance.
 
-## Prerequisites
+## Install
+
+### Homebrew
+
+```
+brew install jakebromberg/tap/syntax-highlight-quick-look
+```
+
+### GitHub Release
+
+Download the latest `.zip` from [Releases](https://github.com/jakebromberg/SyntaxHighlightQuickLook/releases), unzip, and move `SyntaxHighlightQuickLook.app` to `/Applications`.
+
+### After installing
+
+Launch the app once to register the QuickLook extension. Then select any source file in Finder and press spacebar.
+
+## Build from Source
+
+### Prerequisites
 
 - macOS 12.0+
 - Xcode 14+
 - [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 - An Apple Developer account (free or paid)
 
-## Setup
+### Setup
 
 1. Copy `.env.example` to `.env` and fill in your Apple Development Team ID:
 
@@ -25,25 +43,30 @@ A macOS QuickLook Preview Extension that renders source code with syntax highlig
    scripts/download-highlightjs.sh
    ```
 
-3. Generate the Xcode project:
+3. Build:
 
    ```
-   source .env && xcodegen generate
+   make build
    ```
 
-4. Build:
+4. Install: copy the built app to `/Applications` and launch it once to register the extension.
 
-   ```
-   xcodebuild build -scheme SyntaxHighlightQuickLook -configuration Debug -derivedDataPath DerivedData
-   ```
-
-5. Install: copy the built app to `/Applications` and launch it once to register the extension.
-
-6. Test with Finder (select a source file and press spacebar) or from the terminal:
+5. Test with Finder (select a source file and press spacebar) or from the terminal:
 
    ```
    qlmanage -p /path/to/file.swift
    ```
+
+### Make targets
+
+| Target | Description |
+|--------|-------------|
+| `make build` | Build debug configuration |
+| `make test` | Run unit tests |
+| `make package` | Build release, sign, and create distributable zip |
+| `make release` | Create a GitHub release with the zip |
+| `make notarize` | Notarize with Apple (requires `NOTARIZE_PROFILE`) |
+| `make clean` | Remove build artifacts |
 
 ## Supported Languages
 

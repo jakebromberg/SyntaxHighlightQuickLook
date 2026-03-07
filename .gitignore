@@ -2,9 +2,11 @@
 *.xcodeproj
 **/xcuserdata/
 DerivedData/
+build/
 
 # Environment
 .env
 
 # OS
 .DS_Store
+worklog/
